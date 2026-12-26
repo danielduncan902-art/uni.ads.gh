@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="UNI ADS — Ghana's free university advertising platform.">
+<title>UNI ADS | Your Campus. Your Audience.</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#191919;--red:#f12636;--red2:#a90e1d;--white:#f7f7f7;--muted:#a5a5a5;--line:#292929;--green:#43d68b;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(8,8,8,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:1.4px;font-size:1.35rem}.brand span{color:var(--red)}.navlinks{display:flex;gap:23px;align-items:center;color:#d4d4d4;font-size:.92rem}.navlinks a:hover{color:var(--red)}.navright{display:flex;gap:9px;align-items:center}.btn{border:1px solid transparent;border-radius:999px;padding:11px 17px;font-weight:750;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#ff3b4a,#bd1021);color:white;box-shadow:0 8px 24px #e51d3033}.secondary{background:#1b1b1b;border-color:#363636;color:white}.ghost{background:transparent;border-color:#3a3a3a;color:white}.small{padding:8px 12px;font-size:.86rem}.menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+.hero{position:relative;overflow:hidden;min-height:590px;display:flex;align-items:center;border-bottom:1px solid #1e1e1e;background:radial-gradient(ellipse at 78% 44%,#67101a66 0,transparent 36%),radial-gradient(ellipse at 18% 70%,#35101555 0,transparent 36%),linear-gradient(125deg,#080808,#101010 55%,#090909)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent);pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:80px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff7a84;background:#ff26351a;border:1px solid #f126364d;padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 12px var(--red)}
+h1{font-size:clamp(2.8rem,6vw,5.7rem);line-height:.98;letter-spacing:-3px;margin:22px 0;font-weight:950;max-width:720px}h1 span{color:var(--red);text-shadow:0 0 35px #f1263640}.hero p{color:#bdbdbd;font-size:1.08rem;max-width:560px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-note{color:#888;font-size:.82rem;margin-top:18px}
+.visual{height:390px;position:relative;perspective:900px}.orbit{position:absolute;width:310px;height:310px;border:1px solid #f1263644;border-radius:50%;top:35px;left:50%;transform:translateX(-50%) rotateX(68deg);box-shadow:0 0 40px #f1263611;animation:spin 18s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #f1263633;border-radius:50%;inset:28px}.orbit:after{inset:60px}@keyframes spin{to{transform:translateX(-50%) rotateX(68deg) rotateZ(360deg)}}
+.float-card{position:absolute;background:linear-gradient(145deg,#262626,#101010);border:1px solid #ffffff24;border-radius:18px;padding:17px;box-shadow:0 28px 70px #000b,0 0 35px #f1263622;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}.float-card.one{width:225px;top:50px;left:3%;transform:rotateY(13deg) rotateX(5deg)}.float-card.two{width:220px;right:0;top:180px;animation-delay:-2s;transform:rotateY(-13deg) rotateX(5deg)}.float-card.three{width:190px;bottom:0;left:20%;animation-delay:-3.5s;transform:rotateY(8deg)}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -15px}}
+.mock-img{height:105px;border-radius:12px;background:radial-gradient(circle at 65% 30%,#ff5c68,#76101a 35%,#171717 72%);display:grid;place-items:center;font-size:2.5rem;margin-bottom:12px}.float-card strong{display:block}.float-card small{color:#aaa}.tag{display:inline-block;background:#f1263622;color:#ff737e;border:1px solid #f1263644;padding:4px 8px;border-radius:999px;font-size:.7rem;font-weight:800;margin-bottom:8px}
+section{padding:70px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:26px}.section-head h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:0;letter-spacing:-1px}.section-head p{color:var(--muted);margin:7px 0 0}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:15px;padding:18px 12px;text-align:center;transition:.2s}.cat:hover{border-color:#b51b2a;transform:translateY(-4px);background:#211114}.cat .emoji{font-size:1.8rem;display:block;margin-bottom:7px}.cat b{font-size:.88rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}.field{background:#151515;border:1px solid #333;color:white;border-radius:12px;padding:12px 14px;min-width:0;outline:none}.field:focus{border-color:var(--red);box-shadow:0 0 0 3px #f126361a}.search{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.ad-card{background:linear-gradient(145deg,#171717,#101010);border:1px solid #292929;border-radius:18px;overflow:hidden;transition:.22s}.ad-card:hover{transform:translateY(-5px);border-color:#8e2029;box-shadow:0 18px 45px #0008}.ad-image{height:190px;background:linear-gradient(135deg,#371016,#171717);display:grid;place-items:center;overflow:hidden;color:#ff7b85;font-size:2.5rem}.ad-image img{width:100%;height:100%;object-fit:cover}.ad-body{padding:16px}.ad-body h3{margin:6px 0;font-size:1.08rem}.ad-body p{color:#aaa;font-size:.9rem;margin:7px 0 13px;min-height:42px}.meta{font-size:.78rem;color:#888;display:flex;gap:10px;flex-wrap:wrap}.ad-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.empty{border:1px dashed #444;border-radius:16px;padding:35px;text-align:center;color:#aaa;grid-column:1/-1}
+.cta{background:radial-gradient(ellipse at 80% 50%,#65121b88,transparent 40%),#121212;border:1px solid #3a2023;border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{margin:0 0 8px;font-size:2rem}.cta p{margin:0;color:#aaa}
+footer{border-top:1px solid var(--line);padding:34px 0;color:#929292}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+.modal{position:fixed;inset:0;background:#000c;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#141414;border:1px solid #393939;border-radius:20px;padding:23px;box-shadow:0 30px 90px #000}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-top h2{margin:0}.close{background:#252525;border:0;color:white;border-radius:10px;padding:7px 11px;font-size:1.1rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.form-group label{font-size:.84rem;color:#ccc}.form-group.full{grid-column:1/-1}.form-group .field{width:100%}.help{font-size:.78rem;color:#999}.notice{padding:12px 14px;background:#211719;border:1px solid #623039;border-radius:12px;color:#ffb4bb;font-size:.86rem;margin:12px 0}.success{color:#8ef0bc}.hidden{display:none!important}.user-pill{color:#ddd;font-size:.83rem}.status{font-size:.73rem;color:#8fe3b3}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202020;border:1px solid #444;color:white;padding:12px 18px;border-radius:12px;z-index:90;display:none;max-width:90%;box-shadow:0 10px 30px #0009}.toast.show{display:block}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:65px 0 30px}.visual{height:330px;max-width:500px;width:100%;margin:auto}.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:#101010;padding:18px 5%;border-bottom:1px solid #333;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navright .user-pill{display:none}}
+@media(max-width:560px){.nav{height:66px}.navlinks{top:66px}.navright .secondary{display:none}.hero{min-height:0}.hero-inner{padding:55px 0 20px;gap:10px}h1{letter-spacing:-1.8px}.visual{height:300px;transform:scale(.9);transform-origin:top center;margin-bottom:-20px}.float-card.one{left:0;width:190px}.float-card.two{width:185px}.float-card.three{width:165px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}section{padding:52px 0}.cta{padding:25px;align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.ad-image{height:205px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home">UNI <span>ADS</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a><a href="#explore">Explore Ads</a><a href="#categories">Categories</a><a href="#about">About</a>
+   <a href="#post" onclick="openAdModal();return false">Post an Advert</a>
+  </nav>
+  <div class="navright">
+   <span class="user-pill" id="userLabel"></span>
+   <button class="btn secondary small" id="loginBtn" onclick="signIn()">Google sign in</button>
+   <button class="btn primary small" id="postBtn" onclick="openAdModal()">+ Post advert</button>
+   <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-inner">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> Ghana's free advertising platform</div>
+   <h1>YOUR CAMPUS.<br>YOUR <span>AUDIENCE.</span><br>YOUR ADVERT.</h1>
+   <p>Discover businesses, promote your products and share opportunities with university communities across Ghana. Everyone is welcome. Every advert is free.</p>
+   <div class="hero-actions"><a class="btn primary" href="#explore">Explore advertisements ↗</a><button class="btn secondary" onclick="openAdModal()">Post an advert +</button></div>
+   <div class="hero-note">✓ Free to post &nbsp; ✓ No subscriptions &nbsp; ✓ Connect directly</div>
+  </div>
+  <div class="visual" aria-label="Animated advertising card illustration">
+   <div class="orbit"></div>
+   <div class="float-card one"><span class="tag">FEATURED STYLE</span><div class="mock-img">👟</div><strong>Make your brand seen.</strong><small>Reach new audiences</small></div>
+   <div class="float-card two"><span class="tag">CAMPUS EVENTS</span><div class="mock-img">🎟️</div><strong>Promote your next event.</strong><small>Share it across campuses</small></div>
+   <div class="float-card three"><div class="mock-img" style="height:65px">📣</div><strong>Post for free</strong><small>Start in minutes</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="categories">
+ <div class="wrap">
+  <div class="section-head"><div><h2>Explore categories</h2><p>Find what you need, or show people what you offer.</p></div></div>
+  <div class="categories" id="categoryGrid">
+   <button class="cat" onclick="chooseCategory('Fashion')"><span class="emoji">👕</span><b>Fashion</b></button>
+   <button class="cat" onclick="chooseCategory('Electronics')"><span class="emoji">💻</span><b>Electronics</b></button>
+   <button class="cat" onclick="chooseCategory('Food & Drinks')"><span class="emoji">🍔</span><b>Food & Drinks</b></button>
+   <button class="cat" onclick="chooseCategory('Accommodation')"><span class="emoji">🏠</span><b>Accommodation</b></button>
+   <button class="cat" onclick="chooseCategory('Events')"><span class="emoji">🎉</span><b>Events</b></button>
+   <button class="cat" onclick="chooseCategory('Services')"><span class="emoji">🛠️</span><b>Services</b></button>
+  </div>
+ </div>
+</section>
+
+<section id="explore" style="background:#0d0d0d;border-top:1px solid #1d1d1d;border-bottom:1px solid #1d1d1d">
+ <div class="wrap">
+  <div class="section-head"><div><h2>Explore advertisements</h2><p>Browse the latest posts from people and businesses.</p></div><span class="status" id="dataMode">Local preview mode</span></div>
+  <div class="toolbar">
+   <input class="field search" id="searchInput" placeholder="Search products, services or businesses…" oninput="renderAds()">
+   <select class="field" id="filterCategory" onchange="renderAds()"><option value="">All categories</option><option>Fashion</option><option>Electronics</option><option>Food & Drinks</option><option>Accommodation</option><option>Events</option><option>Education</option><option>Services</option><option>Other</option></select>
+   <select class="field" id="filterUniversity" onchange="renderAds()"><option value="">All locations</option><option>UEW</option><option>University of Ghana</option><option>KNUST</option><option>UCC</option><option>UPSA</option><option>UDS</option><option>Other / Nationwide</option></select>
+  </div>
+  <div class="grid" id="adGrid"><div class="empty">Loading advertisements…</div></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="cta"><div><h2>Have something to promote?</h2><p>Create your free advert and connect directly with interested people.</p></div><button class="btn primary" onclick="openAdModal()">Create free advert ↗</button></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div><strong>UNI <span style="color:var(--red)">ADS</span></strong><div style="font-size:.84rem;margin-top:5px">Your Campus. Your Audience. Your Advert.</div></div><div style="font-size:.82rem">A free advertising platform for Ghana.<br>© <span id="year"></span> UNI ADS. All rights reserved.</div></div></footer>
+
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="modal-top"><h2 id="modalTitle">Post a free advert</h2><button class="close" onclick="closeModal('adModal')" aria-label="Close">✕</button></div>
+  <div id="authNotice" class="notice">Sign in with Google before posting. In local preview mode, you can try the form locally.</div>
+  <form id="adForm">
+   <div class="form-grid">
+    <div class="form-group full"><label for="adTitle">Advert title *</label><input class="field" id="adTitle" maxlength="80" required placeholder="e.g. Affordable student accommodation"></div>
+    <div class="form-group"><label for="adCategory">Category *</label><select class="field" id="adCategory" required><option value="">Choose category</option><option>Fashion</option><option>Electronics</option><option>Food & Drinks</option><option>Accommodation</option><option>Events</option><option>Education</option><option>Services</option><option>Other</option></select></div>
+    <div class="form-group"><label for="adUniversity">University / location</label><select class="field" id="adUniversity"><option>Other / Nationwide</option><option>UEW</option><option>University of Ghana</option><option>KNUST</option><option>UCC</option><option>UPSA</option><option>UDS</option><option>ATU</option><option>Other</option></select></div>
+    <div class="form-group full"><label for="adDescription">Description *</label><textarea class="field" id="adDescription" rows="4" maxlength="1200" required placeholder="Describe what you are advertising…"></textarea></div>
+    <div class="form-group full"><label for="adImage">Image (optional, JPG/PNG/WebP, max 3 MB)</label><input class="field" id="adImage" type="file" accept="image/png,image/jpeg,image/webp"><span class="help">Use a clear image you have permission to share.</span></div>
+    <div class="form-group"><label for="adWhatsApp">WhatsApp number</label><input class="field" id="adWhatsApp" inputmode="tel" placeholder="e.g. 233XXXXXXXXX"></div>
+    <div class="form-group"><label for="adPhone">Phone number</label><input class="field" id="adPhone" inputmode="tel" placeholder="Your contact number"></div>
+    <div class="form-group full"><label for="adEmail">Contact email</label><input class="field" id="adEmail" type="email" placeholder="you@example.com"></div>
+   </div>
+   <div class="notice">By posting, you confirm that your advert is accurate, lawful and does not contain scams, prohibited goods or misleading claims.</div>
+   <button class="btn primary" style="width:100%" type="submit" id="submitAd">Publish advert</button>
+  </form>
+ </div>
+</div>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+ <div class="modal-box"><div class="modal-top"><h2 id="detailTitle">Advertisement</h2><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailContent"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<!--
+SETUP FOR LIVE MULTI-USER WEBSITE:
+1. Create a Firebase project at https://console.firebase.google.com/
+2. Register a Web App, enable Authentication > Google, create Firestore and Storage.
+3. Paste the Firebase web config into the firebaseConfig object below.
+4. Replace ADMIN_EMAILS with your own administrator email address(es).
+5. Publish this HTML file using Firebase Hosting (or another static host).
+6. Configure Firestore and Storage security rules before public launch.
+Without Firebase config, this page runs in local preview mode using this browser's localStorage.
+-->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+/* Paste your Firebase Web App configuration here after creating a Firebase project. */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+/* Add administrator email addresses here. Never let users set their own admin role. */
+const ADMIN_EMAILS = ["your-admin-email@example.com"];
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_") && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith("PASTE_");
+let auth=null, db=null, storage=null, currentUser=null, ads=[], localUser=null;
+
+const $ = id => document.getElementById(id);
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3200)}
+function toggleMenu(){$("navlinks").classList.toggle("open")}
+function closeModal(id){$(id).classList.remove("show")}
+function openAdModal(){
+ $("adModal").classList.add("show");
+ if(currentUser){$("authNotice").textContent="Signed in as "+(currentUser.displayName||currentUser.email)+". Your advert will publish after submission."}
+ else if(!isConfigured){$("authNotice").textContent="Preview mode: this advert is saved only in this browser. Configure Firebase and Google sign-in for real accounts and shared adverts."}
+ else{$("authNotice").textContent="Please sign in with Google before posting."}
+}
+function chooseCategory(cat){$("filterCategory").value=cat;$("explore").scrollIntoView({behavior:"smooth"});renderAds()}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function localLoad(){try{return JSON.parse(localStorage.getItem("uniads_ads")||"[]")}catch(e){return []}}
+function localSave(){localStorage.setItem("uniads_ads",JSON.stringify(ads))}
+function updateUserUI(){
+ $("loginBtn").textContent=currentUser?"Sign out":"Google sign in";
+ $("loginBtn").onclick=currentUser?signOut:signIn;
+ $("userLabel").textContent=currentUser?(currentUser.displayName||currentUser.email):(localUser?localUser.name:"");
+}
+function initFirebase(){
+ if(!isConfigured){ads=localLoad();$("dataMode").textContent="Local preview mode · data stays on this device";updateUserUI();renderAds();return}
+ try{
+  firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();
+  auth.onAuthStateChanged(async user=>{currentUser=user;updateUserUI();await loadAds();});
+  $("dataMode").textContent="Connected mode · Firebase";
+ }catch(err){console.error(err);toast("Firebase setup error. Check your configuration.");ads=localLoad();renderAds()}
+}
+async function signIn(){
+ if(!isConfigured){const name=prompt("Preview mode only. Enter a display name to try the website:");if(name){localUser={name:name.trim()};updateUserUI();toast("Preview identity set. This is not a real Google account.");}return}
+ try{const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider)}catch(e){toast("Google sign-in failed: "+(e.message||"Please try again."))}
+}
+async function signOut(){
+ if(isConfigured&&auth){try{await auth.signOut()}catch(e){toast(e.message)}}localUser=null;currentUser=null;updateUserUI();toast("Signed out.")
+}
+async function loadAds(){
+ if(!db){ads=localLoad();renderAds();return}
+ try{const snap=await db.collection("adverts").where("status","==","published").orderBy("createdAt","desc").limit(100).get();ads=snap.docs.map(d=>({id:d.id,...d.data()}));renderAds()}
+ catch(e){console.error(e);toast("Could not load adverts. Check Firestore setup and rules.");}
+}
+function renderAds(){
+ const q=$("searchInput").value.trim().toLowerCase(),cat=$("filterCategory").value,uni=$("filterUniversity").value;
+ const list=ads.filter(a=>(!cat||a.category===cat)&&(!uni||a.university===uni)&&(!q||[a.title,a.description,a.category,a.university,a.ownerName].join(" ").toLowerCase().includes(q)));
+ const grid=$("adGrid");
+ if(!list.length){grid.innerHTML='<div class="empty"><div style="font-size:2rem">📭</div><b>No advertisements found</b><div style="margin-top:5px">Try another search or be the first to post an advert.</div></div>';return}
+ grid.innerHTML=list.map(a=>`<article class="ad-card"><div class="ad-image">${a.imageUrl?`<img src="${esc(a.imageUrl)}" alt="${esc(a.title)}" loading="lazy">`:"📣"}</div><div class="ad-body"><span class="tag">${esc(a.category||"Other")}</span><h3>${esc(a.title)}</h3><p>${esc((a.description||"").slice(0,115))}${(a.description||"").length>115?"…":""}</p><div class="meta"><span>📍 ${esc(a.university||"Nationwide")}</span><span>👤 ${esc(a.ownerName||"Advertiser")}</span></div><div class="ad-actions"><button class="btn secondary small" onclick="showDetails('${esc(a.id)}')">View advert</button><button class="btn ghost small" onclick="reportAd('${esc(a.id)}')">Report</button></div></div></article>`).join("");
+}
+async function submitAdvert(ev){
+ ev.preventDefault();
+ if(isConfigured&&!currentUser){toast("Sign in with Google before posting.");return}
+ const file=$("adImage").files[0];
+ if(file&&file.size>MAX_IMAGE_BYTES){toast("Image must be 3 MB or smaller.");return}
+ if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Please choose a JPG, PNG or WebP image.");return}
+ const cleanPhone=v=>v.trim().replace(/[^\d+]/g,"");
+ const ad={title:$("adTitle").value.trim(),category:$("adCategory").value,university:$("adUniversity").value,description:$("adDescription").value.trim(),whatsapp:cleanPhone($("adWhatsApp").value),phone:cleanPhone($("adPhone").value),email:$("adEmail").value.trim(),ownerName:currentUser?(currentUser.displayName||currentUser.email):(localUser?.name||"Preview user"),ownerId:currentUser?currentUser.uid:"local-preview",status:"published",createdAt:Date.now()};
+ if(!ad.title||!ad.category||!ad.description){toast("Please complete the required fields.");return}
+ const btn=$("submitAd");btn.disabled=true;btn.textContent="Publishing…";
+ try{
+  if(db){
+   let imageUrl="";
+   if(file){const path="adverts/"+currentUser.uid+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const ref=storage.ref().child(path);await ref.put(file);imageUrl=await ref.getDownloadURL()}
+   ad.imageUrl=imageUrl;ad.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+   const doc=await db.collection("adverts").add(ad);ad.id=doc.id;
+   await loadAds();
+  }else{
+   if(file){ad.imageUrl=await fileToDataUrl(file)}
+   ad.id="local_"+Date.now();ads.unshift(ad);localSave();renderAds();
+  }
+  $("adForm").reset();closeModal("adModal");toast("Your advert has been published.");$("explore").scrollIntoView({behavior:"smooth"});
+ }catch(e){console.error(e);toast("Could not publish advert: "+(e.message||"Please try again."))}
+ finally{btn.disabled=false;btn.textContent="Publish advert"}
+}
+function fileToDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function showDetails(id){
+ const a=ads.find(x=>x.id===id);if(!a)return;
+ const links=[];
+ if(a.whatsapp){let n=a.whatsapp.replace(/\D/g,"");if(n.startsWith("0"))n="233"+n.slice(1);links.push(`<a class="btn primary small" target="_blank" rel="noopener" href="https://wa.me/${esc(n)}">WhatsApp</a>`)}
+ if(a.phone)links.push(`<a class="btn secondary small" href="tel:${esc(a.phone)}">Call</a>`);
+ if(a.email)links.push(`<a class="btn secondary small" href="mailto:${esc(a.email)}">Email</a>`);
+ $("detailTitle").textContent=a.title;
+ $("detailContent").innerHTML=`${a.imageUrl?`<img src="${esc(a.imageUrl)}" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:13px">`:""}<span class="tag">${esc(a.category)}</span><p style="white-space:pre-wrap;color:#ddd">${esc(a.description)}</p><div class="meta">📍 ${esc(a.university||"Nationwide")} · Posted by ${esc(a.ownerName||"Advertiser")}</div><div class="ad-actions">${links.join("")||"<span class='help'>No contact details supplied.</span>"}</div>`;
+ $("detailModal").classList.add("show");
+}
+async function reportAd(id){
+ const reason=prompt("Briefly explain why you are reporting this advert:");
+ if(!reason)return;
+ try{if(db&&currentUser){await db.collection("reports").add({adId:id,reason:reason.slice(0,500),reporterId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}else{const reports=JSON.parse(localStorage.getItem("uniads_reports")||"[]");reports.push({adId,reason,createdAt:Date.now()});localStorage.setItem("uniads_reports",JSON.stringify(reports))}
+ toast("Report submitted. Thank you.");}catch(e){toast("Could not submit report. Please try again.")}
+}
+$("adForm").addEventListener("submit",submitAdvert);
+$("year").textContent=new Date().getFullYear();
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+initFirebase();
+</script>
+</body>
+</html>
